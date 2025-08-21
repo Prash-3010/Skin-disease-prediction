@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f0f2f5; 
+            text-align: center; 
+        }
+        .result-box { 
+            margin: 50px auto; 
+            padding: 30px; 
+            width: 500px; 
+            background: white;
+            border-radius: 12px; 
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1); 
+        }
+        h2 { 
+            color: #28a745; 
+        }
+        .bar-container { 
+            width: 90%; 
+            margin: 10px auto; 
+            text-align: left; 
+        }
+        .bar { 
+            height: 18px; 
+            background: #007bff; 
+            border-radius: 5px; 
+        }
+        .label { 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <h2>Prediction Result</h2>
+        <p><b>Predicted:</b> {{ label }} ({{ confidence }}%)</p>
+
+        <h3>Class Probabilities</h3>
+        {% for cls, prob in probabilities.items() %}
+        <div class="bar-container">
+            <span class="label">{{ cls }}:</span> {{ prob|round(2) }}%
+            <div class="bar" style="width: {{ prob }}%;"></div>
+        </div>
+        {% endfor %}
+
+        <br><a href="/">&#8592; Try Another</a>
+    </div>
+</body>
+</html>
